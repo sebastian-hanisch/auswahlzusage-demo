@@ -120,6 +120,19 @@ Unten folgen fünf Experimente, der Abschnitt **🚧 Wo die Annahmen enden** und
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/beste-variante-zusage-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Mehrere Varianten eines Ablaufs sollen verglichen werden, aber jede Probe in der Simulation fällt etwas anders aus. Welche nimmt man, und wie sicher ist die Wahl? **Rinotts Verfahren** probiert jede Variante erst ein paar Mal, gibt stärker schwankenden mehr Läufe und wählt das beste Mittel.
+
+Dazu gehören zwei Zusagen. Liegt die beste klar vorn, wird sie sehr wahrscheinlich gewählt. In jeder Lage wird sehr wahrscheinlich eine gewählt, die **fast so gut** ist. Wie groß „klar vorn“ ist, legt man vorher fest. Beides gilt nur unter Annahmen an die Läufe. Dass die gewählte sehr wahrscheinlich die beste ist, folgt daraus nicht.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/beste-variante-zusage-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert Rinott", expanded=True):
     st.markdown(
         """
@@ -460,6 +473,30 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/beste-variante-zusage-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind $k$ Varianten, von denen jede nur verrauschte Läufe liefert, ein selbst gewählter Abstand $\delta$ und ein Umfang $n_0$ der ersten Stufe. Gesucht ist die Variante mit dem größten Erwartungswert (Kosten zählen als negativer Ertrag). Die beiden Zusagen von Rinott setzen je Variante unabhängige, normalverteilte Läufe, voneinander unabhängige Varianten und kein Aussieben voraus.
+
+| Symbol | Bedeutung |
+|---|---|
+| $k$, $\mu_i$, $\sigma_i$ | Zahl der Varianten; wahrer Mittelwert und wahre Streuung eines Laufs der Variante $i$ |
+| $X_{ij}$ | Ergebnis des Laufs $j$ der Variante $i$ |
+| $\mu^*$, $S$ | größter wahrer Mittelwert; $S$ ohne Index ist die gewählte Variante |
+| $\delta$ | Abstand, ab dem ein Unterschied zählt (Indifferenzzone) |
+| PCS, PGS($\delta$) | Wahrscheinlichkeit, die beste zu wählen bzw. eine, die weniger als $\delta$ hinter ihr liegt |
+| $n_0$, $S_i^2$, $N_i$ | Läufe der ersten Stufe, Stichprobenvarianz daraus (mit Index $i$) und Läufe der Variante $i$ insgesamt |
+| $h$, $\nu$, $f_\nu$, $\Phi$ | Rinotts Konstante; $\nu = n_0 - 1$; Dichte der Chi-Quadrat-Verteilung mit $\nu$ Freiheitsgraden; Verteilungsfunktion der Standardnormalverteilung |
+| $f_i$, $F_i$ | Dichte und Verteilungsfunktion von Gesamtmittel minus wahrem Mittelwert der Variante $i$ |
+| $h_B$, $\sigma$ | Bechhofers Konstante und die dort als bekannt vorausgesetzte gemeinsame Streuung |
+| $\eta$, $h^2$, $S_{il}^2$, $W_{il}(r)$ | Größen von KN: das $h$ dort ist eine andere Konstante als bei Rinott; $S_{il}^2$ Varianz der Differenzen, $W_{il}(r)$ Streichgrenze nach $r$ Läufen |
+| $Z_{ij}(n)$, $S_{ij}^2(n)$, $a$ | Verfahren ohne $\delta$: aufsummierte Differenz, laufend geschätzte Varianz der Differenzen und eine Konstante |
+| $\alpha$ | zugelassene Fehlerwahrscheinlichkeit, hier 5 % |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/beste-variante-zusage-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Aufgabe.** $k$ Varianten, Variante $i$ liefert Läufe $X_{i1}, X_{i2}, \dots$ mit unbekanntem Mittel $\mu_i$. Gesucht ist das größte $\mu_i$ (Kosten werden als Ertrag $=$ minus Kosten gerechnet).
@@ -501,11 +538,11 @@ $$Z_{ij}(n) < -\sqrt{S_{ij}^2(n)\,[a + \ln(n+1)]\,(n+1)}$$
 
 Die Zusage $\mathrm{PCS} \ge 1-\alpha$ ohne Abstandsangabe ist dort nur asymptotisch ($\alpha \to 0$) bewiesen, für unabhängige Läufe mit endlicher Varianz und eindeutig bester Variante.
 
-**Gewinnerfluch von Hand:** Bei zwei gleich guten Varianten liegt das gemeldete Mittel der gewählten im Erwartungswert $1/\sqrt{\pi} \approx 0{,}564$ Standardfehler zu hoch.
+**Gewinnerfluch von Hand:** Bei zwei gleich guten Varianten mit unabhängigen, normalverteilten Läufen gleicher Streuung liegt das gemeldete Mittel der gewählten im Erwartungswert $1/\sqrt{\pi} \approx 0{,}564$ Standardfehler zu hoch.
 
-**Literatur.** Rinott (1978) und Bechhofer (1954): Originale nicht eingesehen; das Verfahren in der Fassung von Kim und Nelson, „Recent Advances in Ranking and Selection“, Winter Simulation Conference 2007
-(dort auch KN). Zusagen der guten Wahl: Eckman und Henderson, „Guarantees on the Probability of Good Selection“, Winter Simulation Conference 2018, Abschnitt 3.2 (dort auch für Bechhofer und
-Dudewicz–Dalal; für KN nennen sie die vorgebrachten Beweise fehlerhaft, ohne eine Verletzung zu zeigen). Ohne δ: Fan und Hong, Winter Simulation Conference 2014; die Zeitschriftenfassung ist nicht eingesehen.
+**Literatur.** Rinotts Verfahren in der Fassung von Kim und Nelson, „Recent Advances in Ranking and Selection“, Winter Simulation Conference 2007
+(dort auch der einstufige Fall bei bekannter, gleicher Varianz, auf dem der Vergleich mit Bechhofer beruht, und KN). Zusagen der guten Wahl: Eckman und Henderson, „Guarantees on the Probability of Good Selection“, Winter Simulation Conference 2018, Abschnitt 3.2 (dort auch für Bechhofer und
+Dudewicz–Dalal; für KN nennen sie die vorgebrachten Beweise fehlerhaft, ohne eine Verletzung zu zeigen). Dudewicz–Dalal mit gewichtetem Mittel und eigener Konstante: Jacobovic und Zuk, arXiv:1707.00314, Abschnitte 4.2 und 4.3. Ohne δ: Fan und Hong, Winter Simulation Conference 2014.
 """
     )
 

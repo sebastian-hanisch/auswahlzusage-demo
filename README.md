@@ -64,7 +64,7 @@ Gilt nur mit:
 | Gilt das allgemein? | Nein. Liegt die beste 2δ vorn (k = 10, δ = 0,25): richtige Wahl 47, Wert 64. Treppe mit Stufe 2δ (k = 10, δ = 0,1): 136 gegen 385. | exakt, `test_ordnen_gegenlage` |
 | Gute Wahl gegen Wert an der Lkw-Abfertigung | k = 15, Schichten je Verteilung (erstes n mit 95 %): δ = 5: gute Wahl 5, Wert der gewählten 101 (neben der besten liegen 2 weitere der 15 Verteilungen weniger als 5 zurück); δ = 2: 151 gegen 603 (neben der besten 1 weitere); δ = 1: gute Wahl 151, Wert bis 1 300 nicht erreicht. | gemessen aus dem Vorrat, 20 000 Wiederholungen, `test_lkw_ordnen` |
 | Die beste finden | Bei 1 300 Schichten je Verteilung trifft die richtige Wahl erst 55,2 % (gleich verteiltes Budget). | gemessen, `test_lkw_ordnen` |
-| Gewinnerfluch | Mit 10 unabhängigen Schichten je Verteilung sind die gemeldeten Kosten der gewählten im Mittel 6,5 zu niedrig (Bestwert 80,5). Zwei gleich gute Varianten: gemeldetes Mittel der gewählten 0,564 Standardfehler zu gut. | gemessen bzw. exakt, `test_lkw_ordnen`, `test_gewinnerfluch_zwei` |
+| Gewinnerfluch | Mit 10 unabhängigen Schichten je Verteilung sind die gemeldeten Kosten der gewählten im Mittel 6,5 zu niedrig (Bestwert 80,5). Zwei gleich gute Varianten (unabhängige, normale Läufe gleicher Streuung): gemeldetes Mittel der gewählten 0,564 Standardfehler zu gut. | gemessen bzw. exakt, `test_lkw_ordnen`, `test_gewinnerfluch_zwei` |
 | Hält Rinott seine Zusage bei normalen Läufen? | In 5 280 exakt gerechneten Lagen (k = 2 bis 25, δ = 0,25 bis 1, n0 = 5 bis 40; Streuung 1 für alle, auch mit doppelt streuender bester) war die PGS nie unter 95 % (kleinste 95,03 %); in den 2 536 Lagen mit gültiger PCS-Zusage war auch die PCS nie darunter. | exakt, `test_zusage_ueber_viele_lagen` |
 | Und die PCS bei zufälligen Mitteln? | Mittel über je 200 gezogene Lagen (Mittel aus N(0, 1), n0 = 20, 15 Paare aus k und δ wie oben): PCS 77,8 bis 97,0 %, in 11 der 15 Paare unter 95 % (9 davon mehr als zwei Standardfehler); mittlere PGS mindestens 99,6 %. | exakt je Lage, `test_zufaellige_mittel` |
 | Beispiel der App | k = 10, δ = 0,5, n0 = 20, ungünstigste Lage: PCS = PGS = 96,4 %, 605,8 erwartete Läufe; mit n0 = 40: 96,6 % und 561,3. | exakt, `test_beispiel_der_app` |
@@ -88,7 +88,7 @@ Vor dem Bau gab es eigene Rechnungen mit anderen Zufallsgeneratoren. Ihr Code is
 * **Verzicht auf δ beim Abstand 1:** Nur mit dem auf δ = 0,5 eingestellten KN verglichen, sieht der Verzicht dort billiger aus als gegen ein auf den Abstand eingestelltes KN; die Tabelle oben nennt beide.
 * **Verfahren ohne δ mit n0 = 10:** Seine Mittel liegen bei drei Zufalls-Seeds weiter auseinander (1 155 bis 1 834 Läufe), als der Standardfehler des ersten Seeds allein vermuten lässt (± 145); die Tabelle nennt deshalb alle drei und den Median.
 * **Voraussetzung des Verfahrens ohne δ:** Das Konferenzpapier von Fan und Hong (2014), am Text geprüft, verlangt für seine Procedure 2 (Theorem 4) unabhängige Läufe mit endlicher Varianz
-  und eine eindeutig beste Variante, und beweist die Zusage nur asymptotisch (α → 0). Seine Formeln stimmen mit `asz_ohne_delta.py` überein (a = −2 ln(2α/(k−1)), Grenze √(S²(n)·[a + ln(n+1)]·(n+1))). Die Zeitschriftenfassung ist nicht eingesehen.
+  und eine eindeutig beste Variante, und beweist die Zusage nur asymptotisch (α → 0). Seine Formeln stimmen mit `asz_ohne_delta.py` überein (a = −2 ln(2α/(k−1)), Grenze √(S²(n)·[a + ln(n+1)]·(n+1))).
 
 ## Ehrliche Grenzen
 
@@ -98,7 +98,7 @@ Vor dem Bau gab es eigene Rechnungen mit anderen Zufallsgeneratoren. Ihr Code is
 * Die Quoten an der Lkw-Abfertigung kommen aus einem **verschobenen** Vorrat mit Zurücklegen; die frische Gegenprobe gibt es nur für δ = 5 und 2 bei k = 15, mit 600 und 150 Wiederholungen.
 * k = 36 mit δ = 1 ist nicht gemessen (die App rechnet dort nur einen einzelnen Lauf). Rinott mit n0 über 640 ist nicht gemessen.
 * Experiment 1 teilt das Budget gleich auf; „Wert der gewählten“ für ungleich verteiltes Budget ist nicht gemessen.
-* Die Originalarbeiten von Rinott (1978), Bechhofer (1954), Dudewicz und Dalal (1975), Kim und Nelson (2001) sind nicht eingesehen; die Regeln folgen dem Konferenz-Tutorial von Kim und Nelson (Winter Simulation Conference 2007), die Zusagen der guten Wahl Eckman und Henderson (2018).
+* Die Angaben zu Rinott, Bechhofer, Dudewicz/Dalal und KN stützen sich auf spätere Darstellungen: die Regeln auf das Konferenz-Tutorial von Kim und Nelson (Winter Simulation Conference 2007), die Zusagen der guten Wahl auf Eckman und Henderson (2018), das gewichtete Mittel bei Dudewicz/Dalal auf Jacobovic und Zuk (arXiv:1707.00314, Abschnitte 4.2 und 4.3).
   Eine gedruckte Tabelle für h ist nicht nachgeprüft; geprüft ist h gegen seine definierende Gleichung (unabhängige Simulation, scipy-Doppelintegral) und gegen den geschlossenen Fall k = 2, n0 = 2.
 
 ## Bewusst nicht umgesetzt
